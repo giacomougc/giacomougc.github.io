@@ -966,6 +966,14 @@
       li.append(lien);
       menuUnivers.append(li);
     });
+    // Arrivée depuis une autre page avec un lien du type ./#univers-jeux → filtre et descend aux vidéos
+    const depuisLien = () => {
+      const theme = location.hash.startsWith('#univers-') && location.hash.slice(9);
+      if (theme && [...filtres].some((f) => f.dataset.filtre === theme)) allerAuxVideos(theme);
+    };
+    window.addEventListener('load', depuisLien);
+    window.addEventListener('hashchange', depuisLien);
+
     boutonUnivers.addEventListener('click', () => ouvrirMenu(menuUnivers.hidden));
     document.addEventListener('click', (e) => { if (!e.target.closest('.nav__univers')) ouvrirMenu(false); });
     document.addEventListener('keydown', (e) => {

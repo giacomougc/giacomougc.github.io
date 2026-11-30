@@ -171,6 +171,10 @@
       .footer { padding-bottom: 90px; }
     }
     @media (max-width: 600px) {
+      /* Menu mobile : Tarifs + Univers ; « Me contacter » est déjà dans la barre du bas */
+      .nav__links > .btn { display: none; }
+      .nav__links a, .nav__univers-bouton { white-space: nowrap; }
+      .nav__menu { right: 0; } /* Univers est le dernier du menu ici : la liste s'aligne sur son bord droit */
       .etape, .recap, .inclus article { padding: 20px; }
       .inclus { grid-template-columns: 1fr; }
       .devis .champs { grid-template-columns: 1fr; }
@@ -185,6 +189,11 @@
       <a href="./#portfolio">Portfolio</a>
       <a href="./#resultats">Résultats</a>
       <a href="tarifs" aria-current="page">Tarifs</a>
+      <!-- Menu « Univers » : mêmes thématiques que les filtres du portfolio (liste dans UNIVERS, script en bas) -->
+      <div class="nav__univers">
+        <button class="nav__univers-bouton" aria-expanded="false" aria-controls="menu-univers">Univers <span aria-hidden="true">▾</span></button>
+        <ul class="nav__menu" id="menu-univers" hidden></ul>
+      </div>
       <a href="#devis" class="btn btn--small">Me contacter</a>
     </nav>
   </header>
@@ -359,6 +368,23 @@
   </footer>
 
   <script>
+    // ===== Menu « Univers » : chaque lien ouvre le portfolio filtré sur la thématique =====
+    // (à garder identique aux boutons .filtre de index.html)
+    const UNIVERS = [
+      ['animaux', '🐾 Animaux'], ['bien-etre', '🌿 Bien-être'], ['jeux', '🎲 Jeux de société'], ['grooming', '🧔 Grooming'],
+      ['btp', '🏗️ BTP &amp; habitat'], ['bijoux', '💍 Bijoux'], ['gestion', '🧾 Gestion'], ['tech', '📱 Tech'],
+      ['mode', '👕 Mode'], ['cuisine', '🍳 Cuisine'], ['sport', '🥊 Sport'], ['famille', '👨‍👩‍👧 Famille'], ['tout', 'Tout voir'],
+    ];
+    const boutonUnivers = document.querySelector('.nav__univers-bouton');
+    const menuUnivers = document.getElementById('menu-univers');
+    menuUnivers.innerHTML = UNIVERS.map(([theme, nom]) => `<li><a href="./#univers-${theme}">${nom}</a></li>`).join('');
+    const ouvrirMenu = (ouvert) => { menuUnivers.hidden = !ouvert; boutonUnivers.setAttribute('aria-expanded', ouvert); };
+    boutonUnivers.addEventListener('click', () => ouvrirMenu(menuUnivers.hidden));
+    document.addEventListener('click', (e) => { if (!e.target.closest('.nav__univers')) ouvrirMenu(false); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !menuUnivers.hidden) { ouvrirMenu(false); boutonUnivers.focus(); }
+    });
+
     // ===== TARIFS : modifier les prix ici uniquement =====
     const TARIFS = {
       video: { montee: 200, rushs: 150 },
