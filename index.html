@@ -39,7 +39,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261127c">
+  <link rel="stylesheet" href="style.css?v=20261130">
 </head>
 <body>
 
@@ -1048,6 +1048,18 @@
     regleVitesse();
     window.addEventListener('load', regleVitesse);
     window.addEventListener('resize', regleVitesse);
+
+    // Menu : l'onglet de la section visible à l'écran passe en rouge (Portfolio, Résultats)
+    const ongletsSections = [...document.querySelectorAll('.nav__links > a[href^="#"]:not(.btn)')]
+      .map((lien) => [lien, document.querySelector(lien.getAttribute('href'))]).filter(([, section]) => section);
+    const observateurOnglets = new IntersectionObserver((entrees) => {
+      entrees.forEach((entree) => {
+        const lien = ongletsSections.find(([, section]) => section === entree.target)[0];
+        if (entree.isIntersecting) lien.setAttribute('aria-current', 'location');
+        else lien.removeAttribute('aria-current');
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' }); // = la section qui traverse le milieu de l'écran
+    ongletsSections.forEach(([, section]) => observateurOnglets.observe(section));
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
