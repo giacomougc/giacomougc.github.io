@@ -171,10 +171,6 @@
       .footer { padding-bottom: 90px; }
     }
     @media (max-width: 600px) {
-      /* Menu mobile : Tarifs + Univers ; « Me contacter » est déjà dans la barre du bas */
-      .nav__links > .btn { display: none; }
-      .nav__links a, .nav__univers-bouton { white-space: nowrap; }
-      .nav__menu { right: 0; } /* Univers est le dernier du menu ici : la liste s'aligne sur son bord droit */
       .etape, .recap, .inclus article { padding: 20px; }
       .inclus { grid-template-columns: 1fr; }
       .devis .champs { grid-template-columns: 1fr; }
@@ -194,7 +190,7 @@
         <button class="nav__univers-bouton" aria-expanded="false" aria-controls="menu-univers">Univers <span aria-hidden="true">▾</span></button>
         <ul class="nav__menu" id="menu-univers" hidden></ul>
       </div>
-      <a href="#devis" class="btn btn--small">Me contacter</a>
+      <a href="#devis" class="btn btn--small"><span class="nav__long">Me c</span><span class="nav__court">C</span>ontacter</a>
     </nav>
   </header>
 
